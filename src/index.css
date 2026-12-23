@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #fbfaf8;
+  --primary: #f54703;
+  --foreground: #1b1b1b;
+
+  --font-family: 'Montserrat', sans-serif;
+
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  --font-black: 900;
+
+  /* Derived tints (Cohesion's 5% / 10% accent frames, retinted to the brand orange) */
+  --primary-soft: rgb(245 71 3 / 0.06);
+  --primary-ring: rgb(245 71 3 / 0.12);
+  --muted: rgb(27 27 27 / 0.62);
+
+  /* BEYOND THE CIRCLE · Eclipse — light cycle derived from the identity palette */
+  --void: #0f0e0d;
+  --graphite: #2a2826;
+  --ember: #7a2300;
+  --glow: #ff8a4c;
+  --paper: #efebe4;
+  --stone: #d9d4cc;
+  --chrome-angle: 30deg;
+}
+
+@theme {
+  --color-background: #fbfaf8;
+  --color-primary: #f54703;
+  --color-foreground: #1b1b1b;
+  --color-muted: rgb(27 27 27 / 0.62);
+  --color-primary-soft: rgb(245 71 3 / 0.06);
+  --color-void: #0f0e0d;
+  --color-graphite: #2a2826;
+  --color-ember: #7a2300;
+  --color-glow: #ff8a4c;
+  --color-paper: #efebe4;
+  --color-stone: #d9d4cc;
+  --font-sans: 'Montserrat', sans-serif;
+  /* All breakpoints in px so Tailwind orders them correctly (mixed rem/px mis-sorts sm after lg). */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+}
+
+@layer base {
+  html {
+    background: var(--void);
+    color: var(--foreground);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--background);
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+@layer utilities {
+  .frame {
+    background: var(--primary-soft);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  .marquee {
+    animation: marquee var(--marquee-duration, 30s) linear infinite;
+  }
+  .spin-slow {
+    animation: spin 18s linear infinite;
+  }
+  .float-y {
+    animation: float-y 6s ease-in-out infinite;
+  }
+  /* Static film grain for night surfaces (never on reading sections). */
+  /* Callers set their own positioning (relative, fixed…). */
+  .grain {
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' opacity='.7' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  }
+  /* Chrome: conic reflections whose highlight follows --chrome-angle. */
+  .chrome {
+    background: conic-gradient(
+      from var(--chrome-angle),
+      #ffffff,
+      #4a4743 12%,
+      #e6e2db 24%,
+      #ffffff 30%,
+      #2f2d2a 46%,
+      #ff8a4c 52%,
+      #f4f2ee 58%,
+      #5a5650 78%,
+      #ffffff
+    );
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .orbit-spin {
+    animation: orbit-rotate var(--orbit-duration, 60s) linear infinite;
+  }
+  .orbit-spin-reverse {
+    animation: orbit-rotate var(--orbit-duration, 60s) linear infinite reverse;
+  }
+  .orbit-paused .orbit-spin,
+  .orbit-paused .orbit-spin-reverse {
+    animation-play-state: paused;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes orbit-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .spin-slow,
+  .float-y,
+  .orbit-spin,
+  .orbit-spin-reverse {
+    animation: none;
+  }
+}
